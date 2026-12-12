@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduDigest Daily｜教育論文デイリー</title>
+  <meta name="description" content="最新の教育系学術論文を毎日5件・約1,000字の日本語記事でお届けするWebメディア" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="EduDigest" />
+  <meta name="theme-color" content="#1e3a5f" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%231e3a5f'/><text x='50' y='67' font-size='54' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'>E</text></svg>" />
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --primary: #1e3a5f;
+      --primary-light: #2d5488;
+      --accent: #0f766e;
+      --text: #1f2937;
+      --text-muted: #6b7280;
+      --border: #e5e7eb;
+      --radius: 14px;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+      --shadow-hover: 0 10px 24px rgba(15, 23, 42, 0.1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, #162c47 100%);
+      color: #fff;
+      padding: 28px 20px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 20px;
+      letter-spacing: -0.5px;
+    }
+
+    .brand h1 {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      line-height: 1.2;
+    }
+
+    .brand p {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.8);
+      margin-top: 2px;
+    }
+
+    .search-box {
+      flex: 1;
+      max-width: 360px;
+      min-width: 220px;
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 10px 14px 10px 38px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      font-size: 14px;
+      outline: none;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .search-box input::placeholder { color: rgba(255, 255, 255, 0.72); }
+    .search-box input:focus {
+      background: rgba(255, 255, 255, 0.22);
+      border-color: rgba(255, 255, 255, 0.55);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      opacity: 0.8;
+      font-size: 14px;
+      pointer-events: none;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+
+    .status-banner {
+      display: none;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e40af;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      margin-bottom: 18px;
+    }
+
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .meta-stats {
+      font-size: 13px;
+      color: var(--text-muted);
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
+      border-color: #cbd5e1;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+
+    .badge[data-cat="ICT・AI教育"] { background: #ede9fe; color: #5b21b6; }
+    .badge[data-cat="評価・カリキュラム"] { background: #dcfce7; color: #166534; }
+    .badge[data-cat="学級経営・心理"] { background: #fef3c7; color: #92400e; }
+    .badge[data-cat="教育政策・その他"] { background: #f3f4f6; color: #374151; }
+
+    .card-date {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .card h2 {
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.45;
+      color: #111827;
+      margin-bottom: 10px;
+    }
+
+    .card-lead {
+      font-size: 13.5px;
+      color: #4b5563;
+      line-height: 1.65;
+      flex: 1;
+      margin-bottom: 16px;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 12px;
+      border-top: 1px solid #f1f5f9;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .bookmark-btn {
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+      padding: 4px 6px;
+      border-radius: 6px;
+      color: #9ca3af;
+      transition: color 0.15s, background 0.15s;
+    }
+
+    .bookmark-btn:hover { background: #f3f4f6; }
+    .bookmark-btn.saved { color: #d97706; }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 64px 20px;
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px dashed var(--border);
+      color: var(--text-muted);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--surface);
+      width: 100%;
+      max-width: 780px;
+      max-height: 90vh;
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.24);
+    }
+
+    .modal-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 22px;
+      border-bottom: 1px solid var(--border);
+      background: #f9fafb;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .tool-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tool-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 5px 11px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .tool-btn:hover { background: #f3f4f6; }
+    .tool-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .close-btn {
+      border: none;
+      background: #e5e7eb;
+      color: #374151;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 18px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .modal-content {
+      padding: 28px 32px 36px;
+      overflow-y: auto;
+    }
+
+    .modal-content.font-sm { font-size: 14px; }
+    .modal-content.font-md { font-size: 16px; }
+    .modal-content.font-lg { font-size: 18px; }
+
+    .modal-title {
+      font-size: 1.45em;
+      font-weight: 800;
+      line-height: 1.4;
+      color: #111827;
+      margin: 12px 0 14px;
+    }
+
+    .modal-lead {
+      background: #f8fafc;
+      border-left: 4px solid var(--primary);
+      padding: 14px 16px;
+      border-radius: 0 8px 8px 0;
+      color: #334155;
+      margin-bottom: 24px;
+      font-size: 0.95em;
+    }
+
+    .article-body h3 {
+      font-size: 1.12em;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 24px 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .article-body p {
+      margin-bottom: 14px;
+      line-height: 1.85;
+      color: #1f2937;
+    }
+
+    .source-box {
+      margin-top: 28px;
+      padding: 16px 18px;
+      background: #f9fafb;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 13px;
+      color: #4b5563;
+    }
+
+    .source-box strong { color: #111827; }
+    .source-box a {
+      color: var(--primary-light);
+      text-decoration: none;
+      word-break: break-all;
+    }
+    .source-box a:hover { text-decoration: underline; }
+
+    @media (max-width: 640px) {
+      .modal-content { padding: 20px; }
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-logo">E</div>
+        <div>
+          <h1>EduDigest Daily</h1>
+          <p>教育系論文を毎日5件・約1,000字でお届け</p>
+        </div>
+      </div>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="search" id="searchInput" placeholder="キーワードで論文記事を検索..." />
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="statusBanner" class="status-banner"></div>
+
+    <div class="meta-bar">
+      <div class="meta-stats">
+        <span id="articleCount">記事数: 読み込み中...</span>
+        <span id="lastUpdated">最終更新: -</span>
+      </div>
+    </div>
+
+    <div class="filters" id="categoryFilters">
+      <button class="filter-btn active" data-category="すべて">すべて</button>
+      <button class="filter-btn" data-category="探究・学習法">探究・学習法</button>
+      <button class="filter-btn" data-category="ICT・AI教育">ICT・AI教育</button>
+      <button class="filter-btn" data-category="評価・カリキュラム">評価・カリキュラム</button>
+      <button class="filter-btn" data-category="学級経営・心理">学級経営・心理</button>
+      <button class="filter-btn" data-category="教育政策・その他">教育政策・その他</button>
+      <button class="filter-btn" data-category="ブックマーク">★ 保存済み</button>
+    </div>
+
+    <section class="grid" id="articleGrid"></section>
+  </main>
+
+  <!-- 記事詳細モーダル -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-toolbar">
+        <div class="tool-group">
+          <span style="font-size:12px;color:#6b7280;">文字サイズ:</span>
+          <button class="tool-btn" data-size="font-sm">小</button>
+          <button class="tool-btn active" data-size="font-md">中</button>
+          <button class="tool-btn" data-size="font-lg">大</button>
+        </div>
+        <div class="tool-group">
+          <button class="tool-btn" id="copyBtn">📋 本文をコピー</button>
+          <button class="tool-btn" id="modalBookmarkBtn">☆ 保存</button>
+          <button class="close-btn" id="closeModalBtn" aria-label="閉じる">×</button>
+        </div>
+      </div>
+      <div class="modal-content font-md" id="modalContent"></div>
+    </div>
+  </div>
+
+  <script>
+    const FALLBACK_ARTICLES = [{"id": "art-sample-001", "date": "2026-12-12", "title": "探究学習における問いづくりが児童の主体性とメタ認知に与える影響", "category": "探究・学習法", "lead": "初等教育の探究学習で、子ども自身が「問い」を立てて検証するプロセスを構造化することで、学習意欲だけでなく自分の学びを振り返るメタ認知能力が大きく向上することが実証された。", "body": "### 研究の背景と目的\n近年の教育改革では、知識の暗記にとどまらず、子どもたちが自ら課題を発見し解決する「探究的な学び」が重視されています。しかし実際の教室では、教員が課題を与えすぎてしまったり、逆に自由度が高すぎて児童が何から手をつければよいか迷ってしまったりするケースが少なくありません。本研究は、小学校高学年を対象に、問いづくりを段階的に支援するフレームワークを導入した際、児童の主体性やメタ認知（自分の考えを客観的に見つめる力）がどのように変化するかを検証しました。\n\n### 主な発見・結果\n1学期にわたる実践と質問紙・記述データの分析から、以下の3点が明らかになりました。第一に、最初の段階で「なぜ？」「もし〜だったら？」という疑問を付箋に書き出し、グループで分類・焦点化する時間を確保した学級では、調べ学習への没入度が対照群より有意に高まりました。第二に、単元の途中で「最初の問いと今の考えはどう変わったか」を言語化する振り返りシートを用いた児童は、情報収集のやり方を自ら修正する行動が増えました。第三に、学力層を問わず発言機会が均等化する傾向が見られ、特に普段は発表を控える児童の記述量が大幅に増加しました。\n\n### 教育現場への示唆\n探究学習を成功させる鍵は、最初から「立派なテーマ」を求めないことにあります。身近な違和感や素朴な疑問を安心して出せる場をつくり、それを教員が「調べられる問い」へと一緒に磨き上げる足場かけ（スキャフォールディング）が有効です。また、単元の最後に一度だけ振り返るのではなく、中間地点で「問いのアップデート」を促すことで、子ども自身が学びの手応えを実感しやすくなります。\n\n### まとめ\n問いづくりのプロセスを丁寧に設計することは、単なる調べ学習を「自分事の探究」へと引き上げます。小さな疑問を共有し、途中で立ち止まって考え直す習慣を授業に組み込むことが、これからの時代に必要な自律的な学習者を育てる確かな一歩となります。", "original_title": "Scaffolding Student-Generated Questions in Elementary Inquiry-Based Learning: Effects on Agency and Metacognition", "authors": "E. Tanaka, M. Sato, K. Williams", "publication_date": "2026-11-28", "source_url": "https://openalex.org/"}, {"id": "art-sample-002", "date": "2026-12-12", "title": "1人1台端末を活用した協働学習で「対話の質」を高める授業設計", "category": "ICT・AI教育", "lead": "デジタル端末上で互いの考えをリアルタイムに共有する授業において、単なる意見の羅列を防ぎ、深い議論へとつなげるための画面設計と教員のファシリテーション手法を分析した研究。", "body": "### 研究の背景と目的\n1人1台端末の普及により、クラウド上のホワイトボードや共有シートを使って児童生徒の意見を一斉に可視化する授業が一般化しました。一方で、「全員の意見が画面に並ぶだけで終わってしまう」「他人の意見を読む時間が足りず、対話が深まらない」といった新たな課題も指摘されています。本研究は、ICTを用いた協働学習において、どのような活動設計が子どもたちの深い対話と概念理解を促すのかを明らかにすることを目的としています。\n\n### 主な発見・結果\n複数の公立小中学校で行われた授業録画とログデータの分析から、高い学習効果を示した授業には共通する特徴がありました。まず、全員の意見を一度に表示するのではなく、「似ている意見」「視点が異なる意見」を2〜3件ピックアップして比較する時間を設けていました。次に、デジタル上でのコメント入力を「賛成・反対」ではなく「なるほどと思った点＋質問」の形式に統一することで、対話の往復回数が約1.8倍に増加しました。さらに、画面上でのやり取りの直後に3分間の口頭ペア対話を挟むことで、理解の定着率が最も高くなる結果が得られました。\n\n### 教育現場への示唆\nICTツールは「全員の声を瞬時に集める」ことには非常に強い反面、集めた情報を「整理し、深める」段階では教員の意図的な介入が欠かせません。デジタル上の共有と対面での対話をハイブリッドに組み合わせ、あえて「比べる対象を絞る」ことが、子どもたちの思考を焦点化させるポイントになります。\n\n### まとめ\n端末活用の目的は操作の習熟ではなく、一人では到達できない思考の深まりを生み出すことです。画面共有の後に「比較」と「短い口頭対話」をセットで組み込むことで、ICTは真に協働的な学びを支える強力なパートナーになります。", "original_title": "Enhancing Dialogue Quality in 1:1 Device Collaborative Classrooms: Screen Orchestration and Hybrid Discussion", "authors": "H. Nakamura, R. Chen", "publication_date": "2026-11-25", "source_url": "https://openalex.org/"}, {"id": "art-sample-003", "date": "2026-12-12", "title": "子どもの言葉でつくる評価ルーブリックが自己調整学習に及ぼす効果", "category": "評価・カリキュラム", "lead": "教員が一方的に提示する評価基準ではなく、児童が理解しやすい言葉で表現したルーブリックを単元開始時に共有することで、学習の見通しと自己評価の精度が向上することが示された。", "body": "### 研究の背景と目的\nパフォーマンス評価や観点別評価の重要性が高まるなか、ルーブリック（評価基準表）を活用する学校が増えています。しかし、学習指導要領の専門用語をそのまま並べたルーブリックは、子どもたちにとって「何を頑張ればよいのか」が直感的に分かりにくいという問題がありました。本研究では、児童の発達段階に合わせた「子どもの言葉」でルーブリックを作成・共有した場合の学習効果と心理的変化を調査しました。\n\n### 主な発見・結果\n単元の導入時に、具体的な到達イメージを平易な言葉で示したルーブリックを配布し、活動中に何度も立ち返らせた実践群では、以下の成果が確認されました。第一に、「今の自分の段階」と「次に目指す一歩」を具体的に言語化できる児童の割合が、実践前の38%から79%へと大幅に上昇しました。第二に、作品や発表の質を外部評価者が採点した結果、特に「根拠を示して説明する力」の項目で有意な伸びが見られました。第三に、評価に対する不安感が軽減され、「次はここを工夫してみよう」という前向きな挑戦意欲が高まることがインタビュー調査から裏付けられました。\n\n### 教育現場への示唆\nルーブリックは教員が最後に採点するためだけの道具ではなく、子どもたちが学びの地図として使う「学習支援ツール」として位置づけることが大切です。専門用語を「〜を2つ以上見つけて書いている」「相手の目を見て、理由もあわせて話している」といった具体的な行動表現に言い換えるだけで、教室全体の学びの質が大きく変わります。\n\n### まとめ\n分かりやすい言葉で示された評価基準は、子どもたちに安心感と明確な目標を与えます。単元のゴールを最初から共有し、自分で進捗を確かめられる環境を整えることが、自己調整学習を育む確かな土台となります。", "original_title": "Child-Friendly Rubrics and Self-Regulated Learning: Translating Assessment Criteria into Student Language", "authors": "Y. Kobayashi, S. Miller", "publication_date": "2026-11-20", "source_url": "https://openalex.org/"}, {"id": "art-sample-004", "date": "2026-12-12", "title": "学級の心理的安全性と「間違いを歓迎する文化」が学習成果に与える影響", "category": "学級経営・心理", "lead": "授業中に誤答を恐れず発言できる学級風土（心理的安全性）が高いほど、児童の粘り強い思考や助け合い行動が増え、結果として学力面にも好影響が出ることが縦断調査で明らかになった。", "body": "### 研究の背景と目的\n「間違えたら恥ずかしい」「変な質問だと思われたくない」という不安は、子どもたちの発言や挑戦を強く抑制します。組織心理学で注目されてきた「心理的安全性」の概念は、近年、学級経営の分野でも重要視されるようになりました。本研究は、複数の学級を1年間追跡し、心理的安全性の高さが児童の学習行動や学業成績、友人関係にどのような影響を与えるかを検証しました。\n\n### 主な発見・結果\n質問紙調査と授業観察データを統合して分析したところ、心理的安全性が高い学級では、児童が分からないときに教員や友人に質問する「援助要請行動」が活発であることが分かりました。特に注目すべき点は、教員が誤答に対して「いい間違いだね、みんなが気をつけるポイントが見つかったよ」と価値づける声かけを日常的に行っている学級ほど、難易度の高い問題に対する粘り強さ（やり抜く力）が高く維持されていたことです。また、年度末の標準テストの伸び率においても、心理的安全性の高い学級は統計的に有意な上昇を示しました。\n\n### 教育現場への示唆\n学級の心理的安全性は、特別なレクリエーションだけでなく、日々の授業における「間違いの扱い方」によってつくられます。正解を素早く当てることばかりを称賛するのではなく、途中経過の悩みやユニークな誤答を「学びの宝」として全員で共有する姿勢を教員自身が示すことが、子どもたちの安心感につながります。\n\n### まとめ\n安心して間違えられる教室は、子どもたちが最も大きく成長できる場所です。日々の小さな応答や承認の積み重ねが、互いを尊重し合い、難しい課題にも前向きに挑める学級文化を育てていきます。", "original_title": "Psychological Safety and Error-Friendly Classroom Culture: A Longitudinal Study on Student Persistence and Achievement", "authors": "A. Johansson, T. Watanabe", "publication_date": "2026-11-15", "source_url": "https://openalex.org/"}, {"id": "art-sample-005", "date": "2026-12-12", "title": "地域の自然・社会団体と連携した環境教育が市民的意識を育むプロセス", "category": "教育政策・その他", "lead": "学校の枠を超えて地域の森林保全団体や専門家と協働するプロジェクト型学習は、単なる知識習得にとどまらず、子どもたちの「自分も社会の一員として行動できる」という市民的効力感を高める。", "body": "### 研究の背景と目的\n気候変動や生物多様性の保全など、持続可能な社会づくりに向けた教育（ESD）の重要性が高まっています。しかし、教科書や映像資料だけでは環境問題が「遠い世界の出来事」になりやすく、子どもたちの具体的な行動変容につながりにくいという課題があります。本研究では、地域の環境保全団体や実務家と連携して実施された小中学校のプロジェクト学習を対象に、児童生徒の意識変化のプロセスを詳細に分析しました。\n\n### 主な発見・結果\n事前・事後のアンケートおよび振り返り記述のテキストマイニング分析から、明確な意識の段階的変化が確認されました。プロジェクト開始前は「ごみを拾う」「電気を消す」といった個人レベルの身近な行動に言及する回答が大半でしたが、地域の専門家との対話やフィールドワークを経た事後調査では、「森を守る人たちの工夫を他の人にも伝えたい」「地域の資源をどう活かすか考えたい」といった、社会的なつながりや他者への発信を伴う記述が大幅に増加しました。また、「自分たちの行動でも地域を少しずつ良くできる」という市民的効力感のスコアも顕著に向上しました。\n\n### 教育現場への示唆\n地域連携型の学習では、外部講師に一度だけ講演してもらう形式よりも、子どもたちが事前に調べた疑問をオンラインや対面で直接インタビューし、その答えをもとに自分たちの提案をまとめる「双方向のかかわり」が効果的です。実社会で課題に向き合う大人の姿に触れることが、子どもたちの視野を大きく広げます。\n\n### まとめ\n地域社会を学びのフィールドとして開くことは、環境問題や社会課題を「自分たちの未来」として捉える力を育てます。学校と地域が手を取り合う実践は、次世代の主体的な市民を育むうえで極めて大きな可能性を持っています。", "original_title": "Community-Partnered Environmental Education and Civic Efficacy: How Local Collaboration Shapes Youth Agency", "authors": "M. Suzuki, L. Garcia, D. Brown", "publication_date": "2026-11-10", "source_url": "https://openalex.org/"}];
+
+    let allArticles = [];
+    let currentCategory = "すべて";
+    let searchQuery = "";
+    let activeArticle = null;
+    let bookmarks = new Set(JSON.parse(localStorage.getItem("edudigest_bookmarks") || "[]"));
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderMarkdown(md) {
+      const lines = String(md || "").split(/\r?\n/);
+      let html = "";
+      let paragraph = [];
+
+      const flush = () => {
+        if (paragraph.length > 0) {
+          html += `<p>${paragraph.join("<br>")}</p>`;
+          paragraph = [];
+        }
+      };
+
+      for (const rawLine of lines) {
+        const line = rawLine.trim();
+        if (!line) {
+          flush();
+          continue;
+        }
+        if (line.startsWith("### ")) {
+          flush();
+          html += `<h3>${escapeHtml(line.slice(4))}</h3>`;
+        } else {
+          const formatted = escapeHtml(line).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+          paragraph.push(formatted);
+        }
+      }
+      flush();
+      return html;
+    }
+
+    function saveBookmarks() {
+      localStorage.setItem("edudigest_bookmarks", JSON.stringify([...bookmarks]));
+    }
+
+    function toggleBookmark(id, e) {
+      if (e) e.stopPropagation();
+      if (bookmarks.has(id)) {
+        bookmarks.delete(id);
+      } else {
+        bookmarks.add(id);
+      }
+      saveBookmarks();
+      renderGrid();
+      if (activeArticle && activeArticle.id === id) {
+        updateModalBookmarkBtn();
+      }
+    }
+
+    function updateModalBookmarkBtn() {
+      const btn = document.getElementById("modalBookmarkBtn");
+      if (!activeArticle) return;
+      const isSaved = bookmarks.has(activeArticle.id);
+      btn.textContent = isSaved ? "★ 保存済み" : "☆ 保存";
+      btn.classList.toggle("active", isSaved);
+    }
+
+    function renderGrid() {
+      const grid = document.getElementById("articleGrid");
+      const q = searchQuery.trim().toLowerCase();
+
+      const filtered = allArticles.filter((a) => {
+        if (currentCategory === "ブックマーク") {
+          if (!bookmarks.has(a.id)) return false;
+        } else if (currentCategory !== "すべて" && a.category !== currentCategory) {
+          return false;
+        }
+        if (!q) return true;
+        const haystack = `${a.title} ${a.lead} ${a.body} ${a.authors} ${a.original_title}`.toLowerCase();
+        return haystack.includes(q);
+      });
+
+      document.getElementById("articleCount").textContent = `表示件数: ${filtered.length}件（全${allArticles.length}件）`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="empty-state">条件に一致する記事がありません。別のカテゴリーやキーワードをお試しください。</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((article) => {
+        const saved = bookmarks.has(article.id);
+        return `
+          <article class="card" data-id="${escapeHtml(article.id)}">
+            <div class="card-top">
+              <span class="badge" data-cat="${escapeHtml(article.category)}">${escapeHtml(article.category)}</span>
+              <span class="card-date">${escapeHtml(article.date)}</span>
+            </div>
+            <h2>${escapeHtml(article.title)}</h2>
+            <p class="card-lead">${escapeHtml(article.lead)}</p>
+            <div class="card-footer">
+              <span>${escapeHtml(article.authors || "著者不明")}</span>
+              <button class="bookmark-btn ${saved ? "saved" : ""}" data-bookmark="${escapeHtml(article.id)}" title="ブックマーク">
+                ${saved ? "★" : "☆"}
+              </button>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      grid.querySelectorAll(".card").forEach((card) => {
+        card.addEventListener("click", () => {
+          const id = card.getAttribute("data-id");
+          const found = allArticles.find((a) => a.id === id);
+          if (found) openModal(found);
+        });
+      });
+
+      grid.querySelectorAll(".bookmark-btn").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          toggleBookmark(btn.getAttribute("data-bookmark"), e);
+        });
+      });
+    }
+
+    function openModal(article) {
+      activeArticle = article;
+      const content = document.getElementById("modalContent");
+      const sourceLink = article.source_url
+        ? `<a href="${escapeHtml(article.source_url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(article.source_url)}</a>`
+        : "なし";
+
+      content.innerHTML = `
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <span class="badge" data-cat="${escapeHtml(article.category)}">${escapeHtml(article.category)}</span>
+          <span class="card-date">配信日: ${escapeHtml(article.date)}</span>
+        </div>
+        <h2 class="modal-title">${escapeHtml(article.title)}</h2>
+        <div class="modal-lead">${escapeHtml(article.lead)}</div>
+        <div class="article-body">${renderMarkdown(article.body)}</div>
+        <div class="source-box">
+          <div><strong>原題:</strong> ${escapeHtml(article.original_title || "-")}</div>
+          <div><strong>著者:</strong> ${escapeHtml(article.authors || "-")}</div>
+          <div><strong>論文公開日:</strong> ${escapeHtml(article.publication_date || "-")}</div>
+          <div><strong>参照元URL:</strong> ${sourceLink}</div>
+        </div>
+      `;
+
+      updateModalBookmarkBtn();
+      document.getElementById("modalBackdrop").classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal() {
+      document.getElementById("modalBackdrop").classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    async function loadArticles() {
+      const banner = document.getElementById("statusBanner");
+      try {
+        const res = await fetch(`./articles.json?t=${Date.now()}`);
+        if (!res.ok) throw new Error("fetch failed");
+        const data = await res.json();
+        allArticles = Array.isArray(data) && data.length > 0 ? data : FALLBACK_ARTICLES;
+      } catch (err) {
+        allArticles = FALLBACK_ARTICLES;
+        banner.style.display = "block";
+        banner.textContent = "現在プレビューモードで初期サンプル記事を表示しています。GitHub Pagesで公開すると、毎日自動更新される articles.json が読み込まれます。";
+      }
+
+      if (allArticles.length > 0) {
+        document.getElementById("lastUpdated").textContent = `最終更新: ${allArticles[0].date || "-"}`;
+      }
+      renderGrid();
+    }
+
+    // イベント設定
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderGrid();
+    });
+
+    document.getElementById("categoryFilters").addEventListener("click", (e) => {
+      const btn = e.target.closest(".filter-btn");
+      if (!btn) return;
+      document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      currentCategory = btn.getAttribute("data-category");
+      renderGrid();
+    });
+
+    document.getElementById("closeModalBtn").addEventListener("click", closeModal);
+    document.getElementById("modalBackdrop").addEventListener("click", (e) => {
+      if (e.target === e.currentTarget) closeModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeModal();
+    });
+
+    document.querySelectorAll("[data-size]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-size]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const content = document.getElementById("modalContent");
+        content.classList.remove("font-sm", "font-md", "font-lg");
+        content.classList.add(btn.getAttribute("data-size"));
+      });
+    });
+
+    document.getElementById("modalBookmarkBtn").addEventListener("click", () => {
+      if (activeArticle) toggleBookmark(activeArticle.id);
+    });
+
+    document.getElementById("copyBtn").addEventListener("click", async () => {
+      if (!activeArticle) return;
+      const text = `${activeArticle.title}\n\n${activeArticle.lead}\n\n${activeArticle.body}\n\n出典: ${activeArticle.original_title} (${activeArticle.source_url})`;
+      try {
+        await navigator.clipboard.writeText(text);
+        const btn = document.getElementById("copyBtn");
+        btn.textContent = "✓ コピーしました";
+        setTimeout(() => (btn.textContent = "📋 本文をコピー"), 1800);
+      } catch (e) {
+        alert("コピーに失敗しました");
+      }
+    });
+
+    window.addEventListener("DOMContentLoaded", loadArticles);
+  </script>
+</body>
+</html>
